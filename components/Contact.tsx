@@ -1,123 +1,64 @@
 "use client"
 
-import { useFormStatus } from "react-dom"
-import toast from "react-hot-toast"
+import Image from "next/image"
+import { useActionState } from "react"
 import { sendEmail } from "@/actions/sendEmail"
-import { Rise, SectionMark, Window } from "@/components/ui/primitives"
 import { person } from "@/lib/content"
 
-const field =
-  "mt-2 w-full rounded-lg border border-line bg-void px-4 py-3 text-sm text-fg outline-none transition-colors placeholder:text-faint focus:border-accent/60 focus:ring-2 focus:ring-accent/15"
+const field = "mt-2 block w-full rounded-md border-2 border-navy bg-white px-4 pt-3 pb-2.5"
 
 export default function Contact() {
-  return (
-    <section id="contact" className="relative scroll-mt-24 overflow-hidden py-24 sm:py-32">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute bottom-0 left-1/2 h-[28rem] w-[50rem] -translate-x-1/2 translate-y-1/2 rounded-full bg-accent/10 blur-[120px]"
-      />
-      <div className="shell relative">
-        <SectionMark
-          n="06"
-          kicker="Contact"
-          title="Let's build something."
-          note="Open to conversations about applied machine learning, agentic systems and anything where a model has to answer to somebody."
-        />
+  const [state, action, pending] = useActionState(sendEmail, { status: "idle" })
 
-        <div className="mt-16 grid gap-12 lg:grid-cols-[1fr_1.15fr] lg:gap-16">
-          <Rise>
-            <p className="leading-[1.75]">
-              The quickest route is email — write to{" "}
+  return (
+    <section id="contact" className="bg-gold py-24 lg:py-32">
+      <div className="shell grid gap-x-16 gap-y-12 lg:grid-cols-2">
+        <div>
+          <Image src="/portrait.jpeg" alt={person.name} width={627} height={627} sizes="9rem" className="size-36 rounded-full" />
+          <h2 className="mt-8 max-w-[12ch] text-[clamp(3rem,7vw,7rem)] leading-[0.88]">Tell me what you’re working on</h2>
+          <p className="mt-6 max-w-md text-xl leading-normal">
+            I like hearing about applied machine learning, agents, hardware, and anything where a model has to answer to somebody.
+          </p>
+          <ul className="mt-8 space-y-2">
+            <li>
               <a href={`mailto:${person.email}`} className="link">
                 {person.email}
               </a>
-              , or use the form and it lands in the same inbox.
-            </p>
-
-            <dl className="mt-10 divide-y divide-line border-y border-line font-mono text-sm">
-              {[
-                { k: "location", v: person.location, href: null },
-                { k: "github", v: "github.com/Beechey", href: person.github },
-                { k: "linkedin", v: "Matthew Beechey", href: person.linkedin },
-              ].map((row) => (
-                <div key={row.k} className="grid grid-cols-[7rem_1fr] gap-4 py-4">
-                  <dt className="text-muted">{row.k}:</dt>
-                  <dd className="text-fg">
-                    {row.href ? (
-                      <a href={row.href} target="_blank" rel="noreferrer" className="hover:text-accent">
-                        {row.v} ↗
-                      </a>
-                    ) : (
-                      row.v
-                    )}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </Rise>
-
-          <Rise delay={0.1}>
-            <Window title="new_message.sh">
-              <form
-                id="contact-form"
-                className="p-6 sm:p-8"
-                action={async (formData: FormData) => {
-                  const { error } = await sendEmail(formData)
-                  if (error) {
-                    toast.error(error)
-                    return
-                  }
-                  toast.success("Sent — I'll reply shortly.")
-                  ;(document.getElementById("contact-form") as HTMLFormElement | null)?.reset()
-                }}
-              >
-                <label htmlFor="email" className="mono-label block">
-                  <span className="text-accent">$</span> your_email
-                </label>
-                <input
-                  id="email"
-                  name="email"
-                  type="email"
-                  required
-                  maxLength={500}
-                  placeholder="you@somewhere.com"
-                  className={field}
-                />
-
-                <label htmlFor="message" className="mono-label mt-6 block">
-                  <span className="text-accent">$</span> message
-                </label>
-                <textarea
-                  id="message"
-                  name="message"
-                  required
-                  maxLength={5000}
-                  rows={6}
-                  placeholder="What are you working on?"
-                  className={`${field} resize-none leading-relaxed`}
-                />
-
-                <SubmitButton />
-              </form>
-            </Window>
-          </Rise>
+            </li>
+            <li>
+              <a href={person.github} className="link">
+                GitHub
+              </a>
+            </li>
+            <li>
+              <a href={person.linkedin} className="link">
+                LinkedIn
+              </a>
+            </li>
+          </ul>
         </div>
+
+        <form action={action} className="max-w-xl">
+          <label htmlFor="email" className="font-semibold">
+            Your email
+          </label>
+          <input id="email" name="email" type="email" autoComplete="email" required maxLength={500} defaultValue={state.email} className={field} />
+
+          <label htmlFor="message" className="mt-6 block font-semibold">
+            Message
+          </label>
+          {/* Keyed so React puts the text back after a failed send: it resets the form after every action. */}
+          <textarea key={state.message} id="message" name="message" required maxLength={5000} rows={7} defaultValue={state.message} className={field} />
+
+          <button type="submit" disabled={pending} className="button mt-6 cursor-pointer disabled:cursor-wait disabled:opacity-70">
+            {pending ? "Sending…" : "Send message"}
+          </button>
+          <p role="status" className="mt-4 min-h-[1.55em] font-semibold">
+            {state.status === "sent" && "Message sent. I’ll reply by email."}
+            {state.status === "failed" && `The message didn’t send. Try again, or email me at ${person.email}.`}
+          </p>
+        </form>
       </div>
     </section>
-  )
-}
-
-function SubmitButton() {
-  const { pending } = useFormStatus()
-
-  return (
-    <button
-      type="submit"
-      disabled={pending}
-      className="mt-6 inline-flex items-center gap-2.5 rounded-full bg-accent px-6 py-2.5 text-sm font-medium text-void shadow-[0_8px_30px_-6px_rgb(196_245_74/0.45)] transition-all hover:shadow-[0_8px_40px_-4px_rgb(196_245_74/0.6)] disabled:opacity-55"
-    >
-      {pending ? "Sending…" : "Send message"}
-      {!pending && <span aria-hidden>→</span>}
-    </button>
   )
 }

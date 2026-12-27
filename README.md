@@ -1,7 +1,6 @@
 # mattbeechey.com
 
-Personal site for Dr Matthew Beechey — machine learning engineer, researcher and
-product manager. Next.js App Router, statically prerendered, deployed on Vercel.
+Personal site for Dr Matthew Beechey, lead AI engineer at Carnelian Technologies. Next.js App Router, statically prerendered, deployed on Vercel.
 
 ## Run
 
@@ -17,34 +16,47 @@ npm run build
 The contact form is a server action using [Resend](https://resend.com) and needs
 `RESEND_API_KEY` in the environment. Everything else is static.
 
+```bash
+npm test
+```
+
 ## Editing content
 
-**All copy lives in [`lib/content.ts`](lib/content.ts)** — bio, the Aptiq case
-study, projects, publications, career history, education and toolkit are data,
-not markup. The components only decide how that content is set. Dates and titles
-there are taken from the CV in `public/`, so update both together.
+**Almost all copy lives in [`lib/content.ts`](lib/content.ts)**: bio, projects,
+papers, career, education and toolkit are data, not markup. Section headings and
+the text around the interactive figures sit in their components.
 
 ## Design
 
-Editorial/academic press: warm paper, high-contrast serif, numbered sections, a
-single vermilion accent used only for emphasis and figure marks.
+Scrolling drives almost everything. Colours come from the circuit board (gold pads,
+blue solder mask, night for its heat map), then each project panel has its own.
+One typeface, Anek Latin, whose width axis stretches names as they arrive. Tokens
+and all motion are in [`app/globals.css`](app/globals.css).
 
-- **Type** — Fraunces for display (its `SOFT` and `WONK` axes are what give the
-  headings their warmth), Newsreader for body, JetBrains Mono for labels.
-- **Palette** — paper `#F7F4ED`, ink `#191713`, vermilion `#BF3B21`. Plate blue
-  `#2B4C7E` appears only inside figures.
-- **Tokens** are defined once in [`app/globals.css`](app/globals.css) under
-  `@theme` (Tailwind v4 — there is no `tailwind.config.ts`).
+- **The opening story** ([`components/BoardStory.tsx`](components/BoardStory.tsx))
+  turns scroll into a stage from 0 to 3. [`lib/board-scene.ts`](lib/board-scene.ts)
+  draws it with three.js: whole, apart, hot, then a graph. It only renders while
+  something is moving.
+- **Project panels** ([`components/Panels.tsx`](components/Panels.tsx)) set `--t` on
+  each panel, and the stylesheet does the rest.
+- **The research figure** ([`components/DoubtFigure.tsx`](components/DoubtFigure.tsx))
+  runs on a seeded sample in [`lib/evidence.ts`](lib/evidence.ts).
 
-Every animation is gated behind `prefers-reduced-motion`.
+With reduced motion nothing is pinned or animated: the copy stacks and every panel
+shows its finished state.
 
-## Figure 1
+### Where the board comes from
 
-[`components/FigureOne.tsx`](components/FigureOne.tsx) draws a two-class sample
-with a decision boundary and a hatched band either side of it. Points inside the
-band are ones an evidential classifier declines rather than guesses — the
-mechanism behind both published papers. The layout uses a seeded PRNG so the
-sample never reshuffles between renders.
+RoyalBlue54L Feather by Lord's Boards (CERN-OHL-P v2, so keep the credit), from
+Kestrel's `crates/app/example`.
+
+- `public/board.glb`: `kicad-cli pcb export glb` with tracks, pads, silkscreen and
+  solder mask, then split into one node per part and per layer (`layer3` to
+  `layer7`, `copper-top`, `copper-bottom`, `vias`), simplified and compressed with
+  glTF Transform. Millimetres, centred on the board.
+- `public/board-heat-map.webp`: Kestrel's own heat render, flattened to a top view
+  using the four mounting holes.
+- `lib/board-graph.json`: which parts share a net, and where each floats in the graph.
 
 ## Case sensitivity
 

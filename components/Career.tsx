@@ -1,67 +1,44 @@
-import { Rise, SectionMark } from "@/components/ui/primitives"
-import { career, education, person } from "@/lib/content"
-import { cn } from "@/lib/utils"
+import Toolkit from "@/components/Toolkit"
+import { career, education } from "@/lib/content"
 
 export default function Career() {
   return (
-    <section id="career" className="shell scroll-mt-24 py-24 sm:py-32">
-      <SectionMark
-        n="04"
-        kicker="Career"
-        title="Between the lab and the loading bay"
-        note={`Based in ${person.location}. The pattern alternates on purpose — research that had to ship, and shipping that needed research.`}
-      />
-
-      <ol className="relative mt-16 border-l border-line-strong pl-6 sm:pl-10">
-        {career.map((post, i) => (
-          <Rise as="li" key={`${post.org}-${post.from}`} delay={Math.min(i, 3) * 0.05} className="relative pb-12 last:pb-0">
-            <span
-              aria-hidden
-              className={cn(
-                "absolute top-1.5 -left-[calc(1.5rem+5px)] size-2.5 rounded-full ring-4 ring-void sm:-left-[calc(2.5rem+5px)]",
-                i === 0 ? "bg-accent shadow-[0_0_12px_rgb(196_245_74/0.8)]" : post.kind === "industry" ? "bg-fg-soft" : "bg-signal",
-              )}
-            />
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs">
-              <span className="text-fg">
-                {post.from} — {post.to}
-              </span>
-              <span className={post.kind === "industry" ? "text-muted" : "text-signal"}>[{post.kind}]</span>
-            </div>
-            <h3 className="mt-2 text-xl tracking-tight sm:text-2xl">
-              {post.role} <span className="text-muted">@ {post.org}</span>
-            </h3>
-            <ul className="mt-4 max-w-3xl space-y-2">
-              {post.lines.map((line) => (
-                <li key={line} className="flex gap-3 text-sm leading-relaxed">
-                  <span aria-hidden className="font-mono text-accent">›</span>
-                  <span>{line}</span>
-                </li>
-              ))}
-            </ul>
-          </Rise>
-        ))}
-      </ol>
-
-      <div className="mt-20">
-        <Rise>
-          <p className="mono-label uppercase tracking-[0.14em]">Education</p>
-        </Rise>
-        <div className="mt-5 grid gap-4 md:grid-cols-3">
-          {education.map((e, i) => (
-            <Rise key={e.award} delay={i * 0.06}>
-              <div className="card h-full p-6">
-                <div className="flex items-baseline justify-between gap-4">
-                  <span className="text-2xl font-semibold tracking-tight text-fg">{e.award}</span>
-                  <span className="font-mono text-xs text-muted">{e.years}</span>
+    <section id="career" className="overflow-x-clip bg-[#0d1336] py-24 text-white [--color-soft:#c3c9e8] lg:py-36">
+      <div className="shell">
+        <h2 className="section-title stretch text-gold">Where I’ve worked</h2>
+        <ol className="mt-16 space-y-20 lg:mt-28 lg:space-y-28">
+          {career.map((post) => (
+            <li key={post.org + post.from}>
+              <h3 className="post text-[clamp(2.25rem,6.2vw,6rem)] leading-[0.9] text-gold">{post.role}</h3>
+              <div className="mt-5 grid gap-x-16 gap-y-4 lg:grid-cols-[minmax(0,24rem)_minmax(0,1fr)]">
+                <p className="text-2xl leading-tight font-semibold">
+                  {post.org}
+                  <span className="block font-normal text-soft">
+                    {post.from} to {post.to}
+                  </span>
+                </p>
+                <div className="max-w-2xl space-y-3 text-soft">
+                  {post.lines.map((line) => (
+                    <p key={line}>{line}</p>
+                  ))}
                 </div>
-                <p className="mt-3 text-sm leading-snug text-fg-soft">{e.field}</p>
-                <p className="mt-2 text-sm text-muted">{e.school}</p>
-                {e.grade && <p className="mt-3 font-mono text-xs text-accent">{e.grade}</p>}
               </div>
-            </Rise>
+            </li>
           ))}
-        </div>
+        </ol>
+
+        <h2 className="mt-32 text-5xl">Education</h2>
+        <ul className="mt-8 grid gap-x-16 gap-y-8 lg:grid-cols-3">
+          {education.map((e) => (
+            <li key={e.award}>
+              <h3 className="text-2xl leading-tight">{e.award}</h3>
+              <p className="mt-2 text-soft">
+                {e.school}, {e.years}
+              </p>
+            </li>
+          ))}
+        </ul>
+        <Toolkit />
       </div>
     </section>
   )
