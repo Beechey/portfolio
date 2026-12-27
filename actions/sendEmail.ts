@@ -1,47 +1,31 @@
-"use server";
+"use server"
 
-import { getErrorMessage, validateString } from "@/lib/utils";
-import { Resend } from "resend";
-import ContactFormEmail from "@/email/contact-form-email";
-import React from "react";
+import { createElement } from "react"
+import { Resend } from "resend"
+import ContactFormEmail from "@/email/contact-form-email"
+import { person } from "@/lib/content"
 
-const resend = new Resend(process.env.RESEND_API_KEY);
+/** On failure the visitor's own text comes back, so the form can keep it. */
+type State = { status: "idle" | "sent" | "failed"; email?: string; message?: string }
 
-export const sendEmail = async (formData: FormData) => {
-  const email = formData.get("email");
-  const message = formData.get("message");
+export async function sendEmail(_previous: State, formData: FormData): Promise<State> {
+  const email = formData.get("email")
+  const message = formData.get("message")
+  if (typeof email !== "string" || typeof message !== "string" || !email || !message) return { status: "failed" }
 
-  if (!validateString(email)) {
-    return {
-      error: "Invalid email",
-    };
-  }
-
-  if (!validateString(message)) {
-    return {
-      error: "Invalid message",
-    };
-  }
-
-  let data;
   try {
-    data = await resend.emails.send({
+    // Resend throws without an API key, but reports a rejected email in `error`.
+    const { error } = await new Resend(process.env.RESEND_API_KEY).emails.send({
       from: "Portfolio Contact Form <onboarding@resend.dev>",
-      to: "mattbeechey@gmail.com",
+      to: person.email,
       subject: "Message from portfolio",
-      replyTo: email as string,
-      react: React.createElement(ContactFormEmail, {
-        message: message as string,
-        email: email as string,
-      }),
-    });
-  } catch (error: unknown) {
-    return {
-      error: getErrorMessage(error),
-    };
+      replyTo: email,
+      react: createElement(ContactFormEmail, { message, email }),
+    })
+    if (error) throw error
+    return { status: "sent" }
+  } catch (error) {
+    console.error("Contact form email failed", error)
+    return { status: "failed", email, message }
   }
-
-  return {
-    data,
-  };
-};
+}

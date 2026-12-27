@@ -1,205 +1,111 @@
-/** Every word on the site. Sourced from the CV so dates and titles stay honest. */
+/** Every word on the site that isn't a label. */
 
 export const person = {
   name: "Matthew Beechey",
-  shortName: "Matt",
-  prefix: "Dr",
   location: "Loughborough, UK",
   email: "mattbeechey@gmail.com",
   site: "mattbeechey.com",
   github: "https://github.com/Beechey",
   linkedin: "https://www.linkedin.com/in/matthew-beechey-09091994",
-  cv: "/Dr Matthew Beechey Industry - CV.pdf",
-  roleLine: "Machine learning engineer, researcher and product manager",
-  standfirst:
-    "I build machine learning systems that have to survive contact with the real world — multi-agent AI for transport authorities, graph neural networks for beyond-5G networks, and embedded sensor suites on public buses.",
-  bio: [
-    "My doctorate applied evidence theory to machine learning for network security: how a classifier can express what it does not know, and what that admission is worth. It produced two journal papers — one on defending models against adversarial attack, one on selecting features by their epistemic uncertainty.",
-    "Since then I have spent as much time shipping as researching. I have designed PCBs and written firmware for sensors that ride around on buses, owned a product end to end with government stakeholders, and now lead the implementation of a multi-agent analysis platform for local authorities.",
-    "The thread running through all of it is the same question the PhD started with: how do you make a model's output something a person can actually act on, and defend afterwards.",
-  ],
+  roleLine: "Lead AI engineer at Carnelian Technologies",
+  headline: "I build AI that can show its working",
+  intro:
+    "I’m Matt, lead AI engineer at Carnelian Technologies. My PhD was on classifiers that can say when they don’t know. I also design circuit boards, and the software to design them with.",
 }
 
 export const nav = [
-  { label: "Aptiq", hash: "#aptiq" },
   { label: "Work", hash: "#work" },
-  { label: "Papers", hash: "#papers" },
+  { label: "Research", hash: "#research" },
   { label: "Career", hash: "#career" },
-  { label: "Toolkit", hash: "#toolkit" },
   { label: "Contact", hash: "#contact" },
 ]
 
-/* ────────────────────────────────────────────────────────────────────────── */
+/** The middle stops of the opening story. The last one is currentWork. */
+export const story = {
+  hardware: {
+    title: "I’ve built the hardware",
+    body: "At Vectare I took a sensor suite from an idea to working buses: the schematic, the circuit board, the firmware, and the forecasting on top.",
+  },
+  heat: {
+    title: "I’m building the tools",
+    body: "Kestrel, my circuit board editor, works out where a board gets hot before anyone has made one. This is its simulation.",
+  },
+}
 
-/** The current post gets a case study of its own rather than a grid tile. */
 export const currentWork = {
-  org: "TransHumanity",
-  product: "Aptiq",
-  role: "Lead AI Engineer",
-  since: "2025",
-  href: "https://transhumanity.ai",
-  standfirst:
-    "Leading the implementation of Aptiq — a decision-intelligence platform that lets transport authorities and construction programmes ask questions of their own operational data in plain language, and then check the answer.",
-  body: [
-    "The hard part was never getting a model to produce a plausible sentence. It was making the sentence defensible. An authority cannot take a number into a committee if nobody can say which rows produced it.",
-    "So the platform is built the other way round from most AI products. Underneath sits an ontology the customer defines — the assets, incidents, inspections and movements their world is actually made of — over append-only datasets where every load is an immutable, dated snapshot. Agents do not free-associate over raw tables; they resolve a question against that model and emit a structured query.",
-    "That query is the receipt. Every figure in an answer can be opened to reveal the entity, the column, the statistic, the snapshot date and the SQL that produced it — which you can read, re-run, or take apart in the query builder. The model does not get the last word.",
-  ],
-  contributions: [
-    {
-      title: "Multi-agent architecture",
-      body: "Specialist agents for planning, retrieval, geospatial reasoning and synthesis, decomposing questions into steps that can be inspected individually.",
-    },
-    {
-      title: "Semantic layer",
-      body: "The ontology and structured query engine the agents reason over — dimensions, measures, filters and joins that compile to readable SQL.",
-    },
-    {
-      title: "Provenance",
-      body: "End-to-end traceability from a figure in a sentence back to the snapshot and query behind it, so answers survive scrutiny.",
-    },
-    {
-      title: "Evaluation",
-      body: "An eval harness scoring agents against curated question sets before changes ship, so quality is measured rather than assumed.",
-    },
-  ],
-  stack: [
-    "Python",
-    "LangGraph",
-    "FastAPI",
-    "PostgreSQL",
-    "Apache Iceberg",
-    "DuckDB",
-    "React",
-    "TypeScript",
-  ],
+  title: "Now I lead AI at Carnelian",
+  body: "We build Signet. It connects an organisation’s data, investigates the questions people ask of it, and lets agents do the work that follows. Every finding links to its evidence.",
+  href: "https://carneliantech.ai",
 }
 
 export type Project = {
-  figure: string
   title: string
   year: string
   blurb: string
   detail: string
-  image?: string
-  /** Shown instead of an image: a prompt, a few code/log lines, a result line. */
-  panel?: { prompt: string; lines: readonly string[]; result: string }
-  /** A drawn UI mock-up component, shown instead of an image. */
-  mock?: "relay" | "seam"
-  tags: readonly string[]
-  /** Shows an "Open source" chip on the card. */
-  openSource?: boolean
-  href?: string
-  hrefLabel?: string
+  builtWith: string
+  link: { href: string; label: string }
 }
 
-export const projects: Project[] = [
-  {
-    figure: "Fig. 2",
-    title: "Aptiq",
-    year: "2025—now",
-    blurb: "Multi-agent decision intelligence with receipts.",
+export const projects = {
+  kestrel: {
+    title: "Kestrel",
+    year: "2026",
+    blurb: "A circuit board editor that simulates while you draw",
     detail:
-      "A platform that lets transport authorities ask questions of their operational data in plain language. Specialist agents resolve each question against a customer-defined ontology and emit a structured query, so every figure in an answer traces back to its snapshot and SQL.",
-    panel: {
-      prompt: "? which junctions saw the most incidents last quarter",
-      lines: [
-        "SELECT junction_id, COUNT(*)",
-        "FROM incidents @snapshot 2025-06-30",
-        "GROUP BY 1 ORDER BY 2 DESC",
-      ],
-      result: "✓ every figure traced to source",
-    },
-    tags: ["LangGraph", "FastAPI", "Apache Iceberg", "DuckDB", "Agents"],
-    href: "https://transhumanity.ai",
-    hrefLabel: "TransHumanity",
+      "It opens your KiCad project, shows heat and voltage drop in the copper, and saves back to the same files. Or describe a board and the assistant draws, places and routes it, then waits for you to accept. Here it builds one from a paragraph: 37 parts, 3 minutes 41 seconds, with the waiting cut out.",
+    builtWith: "Rust, GPUI and wgpu. Open source, in alpha.",
+    link: { href: "https://github.com/aveterosystems/kestrel", label: "Kestrel on GitHub" },
   },
-  {
-    figure: "Fig. 3",
+  seam: {
     title: "Seam",
     year: "2026",
-    blurb: "An end-to-end encrypted link between Android and Mac.",
+    blurb: "Your Android phone and your computer, stitched together",
     detail:
-      "An open-source (AGPL-3.0) app that stitches an Android phone to a Mac, end-to-end encrypted with the Signal Protocol through Signal's own libsignal, including its post-quantum key exchange. One Rust core holds all the cryptography and is shared by a SwiftUI menu bar app and a Jetpack Compose Android app. Devices pair once with a QR code; messages go through a Cloudflare Worker relay that cannot read them, or a private relay you run yourself, and the next release adds a direct, Noise-encrypted link on the same Wi-Fi. Signed releases already sync the clipboard both ways, show the phone's battery in the menu bar and its notifications in Notification Centre, and update themselves; texts and files are next.",
-    mock: "seam",
-    tags: ["Rust", "libsignal", "Noise", "Swift", "Kotlin", "Cloudflare Workers", "Protobuf"],
-    openSource: true,
-    href: "https://github.com/aveterosystems/seam",
-    hrefLabel: "Source on GitHub",
+      "Texts, notifications and clipboard from your phone, on a Mac or Linux desktop. Encrypted end to end with Signal’s own library. Devices talk directly on the same Wi-Fi and through Tor everywhere else, so no server in the middle carries your messages.",
+    builtWith: "Rust, libsignal, Swift and Kotlin. Open source.",
+    link: { href: "https://github.com/aveterosystems/seam", label: "Seam on GitHub" },
   },
-  {
-    figure: "Fig. 4",
+  aptiq: {
+    title: "Aptiq",
+    year: "2025 to 2026",
+    blurb: "Ask a question, get an answer you can check",
+    detail:
+      "Built at TransHumanity for transport authorities and construction programmes. Agents resolve a question against a model of the customer’s world and write a query over dated data. Any figure in the answer opens to show where it came from.",
+    builtWith: "Python, LangGraph, FastAPI, Iceberg, DuckDB and React.",
+    link: { href: "https://transhumanity.ai", label: "TransHumanity" },
+  },
+  traffic: {
     title: "Traffic Insight",
     year: "2025",
-    blurb: "Aerial computer vision for junction usage.",
+    blurb: "Drone footage in, junction usage out",
     detail:
-      "A traffic-aware vision system that detects and tracks how vehicles actually use a junction. Fine-tuned YOLO11 for aerial imagery, where vehicles are small, dense and rotationally arbitrary — the case off-the-shelf weights handle worst.",
-    image: "/traffic_insight.png",
-    tags: ["PyTorch", "OpenCV", "Computer vision", "Transport"],
-    href: "https://github.com/Beechey/traffic_insight",
-    hrefLabel: "Repository",
+      "It finds and follows vehicles from above to measure how a junction is really used. From the air they’re small, close together and pointing every way, which is what off-the-shelf models handle worst, so I fine-tuned one on aerial imagery.",
+    builtWith: "PyTorch, YOLO11 and OpenCV.",
+    link: { href: "https://github.com/Beechey/traffic_insight", label: "Traffic Insight on GitHub" },
   },
-  {
-    figure: "Fig. 5",
+  bus: {
     title: "BusMONITOR",
-    year: "2022—2024",
-    blurb: "An embedded sensor suite for public transport.",
+    year: "2022 to 2024",
+    blurb: "A bus that knows how comfortable it is",
     detail:
-      "Built from nothing: schematic capture, PCB design, C firmware on STM32, force-resistive seat-occupancy sensing, MQTT over cellular, a time-series backend and forecasting on top. Deployed on public transport vehicles to measure and predict passenger comfort.",
-    image: "/busmonitor-post.png",
-    tags: ["STM32", "C", "PCB design", "MQTT", "Django", "PyTorch"],
-    href: "https://www.linkedin.com/pulse/data-driven-comfort-busmonitors-role-redefining-public-transportation-znpue",
-    hrefLabel: "Write-up",
+      "A sensor suite built at Vectare from nothing: circuit board, C firmware, seat sensors, data over cellular, and forecasting on top. It rode on public transport vehicles to measure and predict passenger comfort.",
+    builtWith: "STM32, C, MQTT, Django and PyTorch.",
+    link: {
+      href: "https://www.linkedin.com/pulse/data-driven-comfort-busmonitors-role-redefining-public-transportation-znpue",
+      label: "Read the write-up",
+    },
   },
-  {
-    figure: "Fig. 6",
+  relay: {
     title: "Relay",
     year: "2026",
-    blurb: "A remote-first media player for Android TV.",
+    blurb: "A TV player made for the remote",
     detail:
-      "A native Android TV, Google TV and mobile player for IPTV services that use the Xtream Codes API. It ships no content and has no server of its own: it signs in to the user's own provider and turns very large catalogues into a fast, remote-friendly TV app with a live guide, a movie and series library, search and resume. Catalogues are streamed to disk and the XMLTV guide is parsed as it downloads, so huge playlists never run out of memory, and signed releases update themselves from GitHub.",
-    mock: "relay",
-    tags: ["Kotlin", "Jetpack Compose", "Android TV", "Media3 / ExoPlayer", "Streaming parsers"],
-    href: "https://github.com/Beechey/relay-releases",
-    hrefLabel: "Releases",
+      "An IPTV player for Android TV and phones. It comes with no channels: sign in to your own provider and it turns a huge catalogue into live TV, a full guide, films and series, without running the TV out of memory. Everything on these screens is invented for the demo.",
+    builtWith: "Kotlin, Jetpack Compose and Media3. Open source.",
+    link: { href: "https://github.com/Beechey/relay", label: "Relay on GitHub" },
   },
-  {
-    figure: "Fig. 7",
-    title: "NN-DS",
-    year: "2022",
-    blurb: "Defending classifiers with epistemic uncertainty.",
-    detail:
-      "A neural network built on Dempster–Shafer evidence theory that can label an input as uncertain instead of guessing. It needs no adversarial training and no warning that an attack is coming. Against DeepFool and JSMA perturbations on CSE-CIC-IDS2018 traffic, it cut misclassification of the two attacked malicious classes from 70.53% to 13.09% and from 99.67% to 1.33%.",
-    image: "/nnds.png",
-    tags: ["PyTorch", "Adversarial ML", "Evidence theory", "CSE-CIC-IDS2018"],
-    href: "https://doi.org/10.1016/j.inffus.2022.11.024",
-    hrefLabel: "Information Fusion",
-  },
-  {
-    figure: "Fig. 8",
-    title: "LR-DS",
-    year: "2021",
-    blurb: "Feature selection by what the model doesn't know.",
-    detail:
-      "An evidential logistic regression that measures how much uncertainty each feature contributes, so an analyst can rank features from most to least ambiguous without cyber-threat expertise. Benchmarked against Decision Tree, Random Forest, Lasso and ANOVA across seven classifiers: F1 of 0.99 using, on average, under a third of the classification time.",
-    image: "/lrds.png",
-    tags: ["PyTorch", "Feature selection", "Logistic regression", "Network security"],
-    href: "https://doi.org/10.1016/j.knosys.2021.107120",
-    hrefLabel: "Knowledge-Based Systems",
-  },
-]
-
-/* ────────────────────────────────────────────────────────────────────────── */
-
-export type Paper = {
-  title: string
-  authors: string
-  venue: string
-  detail: string
-  year: string
-  href: string
-  abstract: string
-}
+} satisfies Record<string, Project>
 
 export const thesis = {
   title: "Evidence Theory Based Machine Learning Approaches for Network Security",
@@ -208,76 +114,63 @@ export const thesis = {
   href: "https://doi.org/10.26174/thesis.lboro.22890080.v1",
 }
 
-export const papers: Paper[] = [
+export const papers = [
   {
     title: "Evidential classification for defending against adversarial attacks on network traffic",
     authors: "M. Beechey, S. Lambotharan, K. G. Kyriakopoulos",
-    venue: "Information Fusion",
-    detail: "Vol. 92, pp. 115—126 · Open access",
-    year: "2023",
+    venue: "Information Fusion, vol. 92, 2023",
     href: "https://doi.org/10.1016/j.inffus.2022.11.024",
     abstract:
-      "The first work to harden a neural network against adversarial attacks in network security using evidential classification. Instead of chasing accuracy, the model is allowed to call ambiguous instances uncertain, with no training on perturbed data and no prior knowledge of the attack. Against DeepFool and JSMA, misclassification of the two perturbed malicious classes fell from 70.53% to 13.09% and from 99.67% to 1.33%.",
+      "The first work in network security to harden a neural network against adversarial attacks by letting it call an input uncertain. It needs no training on attacked data and no warning of the attack. Misclassification of the two attacked classes fell from 70.53% to 13.09%, and from 99.67% to 1.33%.",
   },
   {
     title: "Evidential classification and feature selection for cyber-threat hunting",
     authors: "M. Beechey, K. G. Kyriakopoulos, S. Lambotharan",
-    venue: "Knowledge-Based Systems",
-    detail: "Vol. 226, 107120",
-    year: "2021",
+    venue: "Knowledge-Based Systems, vol. 226, 2021",
     href: "https://doi.org/10.1016/j.knosys.2021.107120",
     abstract:
-      "Evidence theory exposes how much each feature's uncertainty contributes to a classification decision, letting an analyst rank features from most to least ambiguous without cyber-threat expertise, and build threat phenotypes that tell similar attacks apart. The selected features matched or beat the state of the art across seven classifiers, reaching an F1 score of 0.99 while classifying in 29.25% of the average time of other techniques.",
+      "Measures how much uncertainty each feature adds to a decision, so an analyst can rank features without being an expert in the threat. The chosen features matched or beat the state of the art across seven classifiers: an F1 score of 0.99, in 29.25% of the average classification time of other techniques.",
   },
 ]
 
-/* ────────────────────────────────────────────────────────────────────────── */
-
-export type Post = {
-  role: string
-  org: string
-  from: string
-  to: string
-  kind: "industry" | "academia"
-  lines: readonly string[]
-}
-
-export const career: Post[] = [
+export const career = [
   {
     role: "Lead AI Engineer",
+    org: "Carnelian Technologies",
+    from: "Nov 2026",
+    to: "now",
+    lines: ["Lead AI engineering on Signet, the company’s platform for connecting data, investigating questions and automating tasks."],
+  },
+  {
+    role: "Senior AI Software Engineer",
     org: "TransHumanity",
-    from: "2025",
-    to: "Present",
-    kind: "industry",
+    from: "Mar 2025",
+    to: "Nov 2026",
     lines: [
-      "Lead the implementation of Aptiq, a multi-agent decision-intelligence platform for transport authorities and construction programmes.",
-      "Own the agent architecture, the ontology and structured query engine they reason over, and the provenance chain that makes every figure auditable.",
-      "Built the evaluation harness that scores agent quality against curated question sets before changes ship.",
+      "Built Aptiq, a multi-agent platform that answers questions about operational data for transport authorities and construction programmes.",
+      "Worked on the agent architecture, the query engine the agents reason over, and the trail that makes every figure auditable.",
+      "Worked on the ontology that turns a customer’s datasets into linked entities the agents can reason over, and on workflows that run those agents and pause for a named person to approve.",
     ],
   },
   {
     role: "Machine Learning Researcher",
     org: "Loughborough University",
     from: "Jun 2024",
-    to: "2025",
-    kind: "academia",
+    to: "Mar 2025",
     lines: [
-      "Led the technical side of a graph neural network research project for beyond-5G networking.",
-      "Built a GNN that predicts latency across communication networks accurately enough to route segments on its output.",
-      "Developed a GNN for access-point user association, raising resource efficiency to defer hardware spend under user saturation.",
+      "Led the technical side of a research project on graph neural networks for beyond-5G networks.",
+      "Built one model that predicts latency well enough to route traffic by, and another that assigns users to access points to put off buying more hardware.",
     ],
   },
   {
     role: "Technical Product Owner",
-    org: "Vectare Ltd",
+    org: "Vectare",
     from: "Apr 2022",
     to: "Apr 2024",
-    kind: "industry",
     lines: [
-      "Owned development of IoT sensor suites for public transport vehicles, from ideation to deployment.",
-      "Designed a model predicting dynamic private-hire vehicle costs, removing the human from the loop.",
-      "Schematic capture, PCB hardware design, C firmware, two-way comms, time-series database design and forecasting.",
-      "Worked directly with industry and government stakeholders; ran marketing and project reporting.",
+      "Owned sensor suites for public transport vehicles from idea to deployment: circuit boards, firmware, communications, database and forecasting.",
+      "Designed a model that prices private-hire vehicles without a person in the loop.",
+      "Worked directly with industry and government stakeholders.",
     ],
   },
   {
@@ -285,75 +178,28 @@ export const career: Post[] = [
     org: "Loughborough University",
     from: "Jan 2019",
     to: "Dec 2022",
-    kind: "academia",
-    lines: [
-      "Developed classification models for network security grounded in evidence theory.",
-      "Devised evidential defences against adversarial attacks that sharply reduced misclassification.",
-      "Invented feature-selection methods leveraging uncertainty, selecting optimal subsets on both accuracy and time to converge.",
-    ],
+    lines: ["Developed classifiers for network security that measure their own uncertainty, and used it to resist attacks and choose better features."],
   },
   {
     role: "Research Assistant",
     org: "Loughborough University",
     from: "Jan 2018",
     to: "Dec 2018",
-    kind: "academia",
-    lines: [
-      "Benchmarked micro-clusters of embedded compute against high-power servers for rural web hosting and caching.",
-      "Formalised experimental results for conference publication.",
-    ],
+    lines: ["Tested whether clusters of small embedded computers could replace high-power servers for web hosting and caching in rural areas."],
   },
 ]
 
 export const education = [
-  {
-    award: "PhD",
-    field: "Evidence Theory Based Machine Learning Approaches for Network Security",
-    school: "Loughborough University",
-    years: "2019—2022",
-    grade: "",
-  },
-  {
-    award: "MSc",
-    field: "Internet Computing and Network Security",
-    school: "Loughborough University",
-    years: "2017—2018",
-    grade: "Distinction",
-  },
-  {
-    award: "BSc",
-    field: "Computer Science",
-    school: "De Montfort University",
-    years: "2013—2016",
-    grade: "First Class Honours",
-  },
+  { award: "PhD, Evidence Theory Based Machine Learning Approaches for Network Security", school: "Loughborough University", years: "2019 to 2022" },
+  { award: "MSc, Internet Computing and Network Security", school: "Loughborough University, Distinction", years: "2017 to 2018" },
+  { award: "BSc, Computer Science", school: "De Montfort University, First Class Honours", years: "2013 to 2016" },
 ]
 
-/* ────────────────────────────────────────────────────────────────────────── */
-
 export const toolkit = [
-  {
-    group: "Languages",
-    items: ["Python", "TypeScript", "C", "SQL", "Java", "PHP"],
-  },
-  {
-    group: "Machine learning",
-    items: ["PyTorch", "Torch Geometric", "scikit-learn", "Pandas", "NumPy", "SciPy"],
-  },
-  {
-    group: "Backend & web",
-    items: ["Django", "FastAPI", "React", "Next.js", "PostgreSQL", "Redis"],
-  },
-  {
-    group: "Infrastructure",
-    items: ["Docker", "AWS S3", "AWS EC2", "SageMaker", "Grafana", "Git"],
-  },
-  {
-    group: "Embedded",
-    items: ["STM32 ARM Cortex-M", "UART", "I2C", "SPI", "ADC", "MQTT", "GNSS", "Cellular"],
-  },
-  {
-    group: "Hardware & product",
-    items: ["KiCad", "Altium Designer", "Fusion 360", "Stakeholder engagement", "Horizon scanning"],
-  },
+  { group: "Languages", items: "Python, TypeScript, C, SQL, Java, PHP" },
+  { group: "Machine learning", items: "PyTorch, Torch Geometric, scikit-learn, Pandas, NumPy, SciPy" },
+  { group: "Backend and web", items: "Django, FastAPI, React, Next.js, PostgreSQL, Redis" },
+  { group: "Infrastructure", items: "Docker, AWS S3, EC2 and SageMaker, Grafana, Git" },
+  { group: "Embedded", items: "STM32 ARM Cortex-M, UART, I2C, SPI, ADC, MQTT, GNSS, cellular" },
+  { group: "Hardware and product", items: "KiCad, Altium Designer, Fusion 360, stakeholder engagement, horizon scanning" },
 ]
